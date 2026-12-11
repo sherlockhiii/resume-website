@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>陈思含 - 个人简历</title>
+  <style>
+    body {
+      font-family: "Microsoft YaHei";
+      background-color: white;
+      color: black;
+      width: 800px;
+      margin: 30px auto;
+      padding: 30px;
+      border: 1px solid gray;
+    }
+
+    h1 {
+      text-align: center;
+      color: darkblue;
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .info {
+      text-align: center;
+      color: gray;
+      margin-bottom: 30px;
+    }
+
+    h2 {
+      color: darkblue;
+      font-size: 22px;
+      border-bottom: 2px solid darkblue;
+      padding-bottom: 5px;
+      margin-top: 25px;
+    }
+
+    p {
+      font-size: 16px;
+      line-height: 1.8;
+    }
+
+    ul {
+      line-height: 1.8;
+    }
+
+    .project-card {
+      border: 1px solid #d6dce5;
+      border-left: 4px solid darkblue;
+      border-radius: 6px;
+      padding: 14px 18px;
+      margin: 14px 0;
+      background-color: #fafcff;
+    }
+
+    .project-card h3 {
+      margin: 0 0 6px 0;
+      color: #1a3a8a;
+      font-size: 18px;
+    }
+
+    .project-card .desc {
+      margin: 6px 0;
+      font-size: 15px;
+      line-height: 1.7;
+    }
+
+    .tech {
+      margin: 8px 0;
+    }
+
+    .tag {
+      display: inline-block;
+      background-color: #e8eefb;
+      color: darkblue;
+      border-radius: 12px;
+      padding: 2px 12px;
+      font-size: 13px;
+      margin-right: 8px;
+    }
+
+    .source-link {
+      display: inline-block;
+      margin-top: 6px;
+      color: #0b5fff;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    details {
+      margin-top: 8px;
+    }
+
+    summary {
+      cursor: pointer;
+      color: #555;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    pre {
+      background-color: #f4f6f8;
+      border: 1px solid #e2e6ea;
+      border-radius: 5px;
+      padding: 12px;
+      overflow-x: auto;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>陈思含</h1>
+
+  <div class="info">
+    <p>年龄：19岁｜电话：138-0000-0000｜邮箱：example@qq.com</p>
+  </div>
+
+  <h2>教育背景</h2>
+  <p>嘉兴大学｜经济学专业｜大一</p>
+  <p>2026年9月—至今</p>
+
+  <h2>学习内容</h2>
+  <ul>
+    <li>学习 Python 基础语法</li>
+    <li>学习 HTML 和 CSS</li>
+    <li>学习高等数学和政治经济学</li>
+  </ul>
+
+  <h2>项目经历</h2>
+
+  <div class="project-card">
+    <h3>个人简历网页</h3>
+    <p class="desc">使用 HTML 和 CSS 制作个人简历网页，练习标题、段落、列表、颜色设置与页面布局，并将自己的编程项目整理展示在网页中。</p>
+    <div class="tech">
+      <span class="tag">HTML</span><span class="tag">CSS</span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <h3>爬虫项目一：夜曲编程页面信息抓取</h3>
+    <p class="desc">使用 requests 向夜曲编程（百词斩）课程页面发起 GET 请求获取网页源码，再用 BeautifulSoup 解析 HTML，提取页面中所有 &lt;strong&gt; 标签的重点内容，完成从网络请求到数据解析的完整流程练习。</p>
+    <div class="tech">
+      <span class="tag">Python</span><span class="tag">requests</span><span class="tag">BeautifulSoup</span><span class="tag">lxml</span>
+    </div>
+    <a class="source-link" href="./crawler_baicizhan.py" target="_blank">查看源码 crawler_baicizhan.py →</a>
+    <details>
+      <summary>展开核心代码</summary>
+      <pre><code>import requests
+from bs4 import BeautifulSoup
+
+url = "https://nocturne-spider.baicizhan.com"
+response = requests.get(url)
+html = response.text
+soup = BeautifulSoup(html, "lxml")
+find_marrige = soup.find_all("strong")
+print(find_marrige)</code></pre>
+    </details>
+  </div>
+
+  <div class="project-card">
+    <h3>爬虫项目二：360 文库古典诗词页面请求与状态校验</h3>
+    <p class="desc">构造带检索关键词参数的 URL，使用 requests 发起请求，通过 HTTP 状态码判断响应是否成功；当状态码为 200 时截取响应正文前 500 个字符输出，练习请求参数拼接、状态码判断与响应内容处理。</p>
+    <div class="tech">
+      <span class="tag">Python</span><span class="tag">requests</span><span class="tag">HTTP 状态码</span>
+    </div>
+    <a class="source-link" href="./crawler_360wenku.py" target="_blank">查看源码 crawler_360wenku.py →</a>
+    <details>
+      <summary>展开核心代码</summary>
+      <pre><code>import requests
+
+url = "https://wenku.so.com/tfd?keyword=古典诗词"
+response = requests.get(url)
+status = response.status_code
+if status == 200:
+    content = response.text[:500]
+    print(content)
+else:
+    print("请求未被响应")</code></pre>
+    </details>
+  </div>
+
+  <div class="project-card">
+    <h3>爬虫项目三：夜曲编程页面前 5 个段落文本提取</h3>
+    <p class="desc">同样请求夜曲编程（百词斩）课程页面，使用 BeautifulSoup 解析后通过 find_all("p")[:5] 提取前 5 个段落标签，再遍历每个段落读取其文本内容，并用 if 判断过滤掉空文本，练习标签批量提取、列表切片与空值判断。</p>
+    <div class="tech">
+      <span class="tag">Python</span><span class="tag">requests</span><span class="tag">BeautifulSoup</span><span class="tag">列表切片</span>
+    </div>
+    <a class="source-link" href="./crawler_baicizhan_paragraph.py" target="_blank">查看源码 crawler_baicizhan_paragraph.py →</a>
+    <details>
+      <summary>展开核心代码</summary>
+      <pre><code>import requests
+from bs4 import BeautifulSoup
+
+url = "https://nocturne-spider.baicizhan.com"
+response = requests.get(url)
+text_one = response.text
+jiexi = BeautifulSoup(text_one, "lxml")
+content_all = jiexi.find_all("p")[:5]
+for content in content_all:
+    text_last = content.string
+    if text_last != None:
+        print(text_last)</code></pre>
+    </details>
+  </div>
+
+  <h2>个人评价</h2>
+  <p>学习认真，愿意动手练习，正在逐步提升编程能力。</p>
+
+</body>
+</html>
